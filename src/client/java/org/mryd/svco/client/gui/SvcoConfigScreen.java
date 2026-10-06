@@ -36,6 +36,9 @@ public class SvcoConfigScreen extends Screen {
     private static final int ROW_HEIGHT = 20;
     private static final int ROW_GAP = 4;
     private static final int SECTION_GAP = 8; // between a row and the next section label row
+    // Below this height the regular gaps would run the last row into Done;
+    // the compact ones still fit 270px (1080p at GUI scale 4)
+    private static final int COMPACT_BELOW_HEIGHT = 286;
 
     private static final int TITLE_Y = 8;
     private static final int PANEL_TOP = 18;
@@ -69,6 +72,9 @@ public class SvcoConfigScreen extends Screen {
         SvcoConfig config = SvcoConfig.get();
         left = (width - CONTENT_WIDTH) / 2;
         int right = left + CONTENT_WIDTH - HALF_WIDTH;
+        boolean compact = height < COMPACT_BELOW_HEIGHT;
+        int rowStep = ROW_HEIGHT + (compact ? 2 : ROW_GAP);
+        int sectionStep = ROW_HEIGHT + (compact ? 6 : SECTION_GAP);
 
         // -- status panel: manual reconnect ------------------------------
         reconnectButton = addRenderableWidget(Button.builder(
@@ -84,7 +90,7 @@ public class SvcoConfigScreen extends Screen {
                 .build());
 
         // -- general ------------------------------------------------------
-        sectionGeneralY = PANEL_TOP + PANEL_HEIGHT + 6;
+        sectionGeneralY = PANEL_TOP + PANEL_HEIGHT + (compact ? 4 : 6);
         int y = sectionGeneralY + 10;
         addRenderableWidget(CycleButton.onOffBuilder(config.enabled)
                 .withTooltip(v -> Tooltip.create(Component.translatable("svco.gui.enabled.tooltip")))
@@ -101,7 +107,7 @@ public class SvcoConfigScreen extends Screen {
                 .create(right, y, HALF_WIDTH, ROW_HEIGHT, Component.translatable("svco.gui.auto_reconnect"),
                         (button, value) -> config.autoReconnect = value));
 
-        y += ROW_HEIGHT + ROW_GAP;
+        y += rowStep;
         addRenderableWidget(new SettingSlider(left, y, HALF_WIDTH, ROW_HEIGHT,
                 1, SvcoConfig.MAX_VOICE_DISTANCE, 1, config.voiceDistance,
                 v -> Component.translatable("svco.gui.distance", v.intValue()),
@@ -115,7 +121,7 @@ public class SvcoConfigScreen extends Screen {
                 v -> config.maxReconnectAttempts = (int) v,
                 Component.translatable("svco.gui.max_attempts.tooltip")));
 
-        y += ROW_HEIGHT + ROW_GAP;
+        y += rowStep;
         addRenderableWidget(new SettingSlider(left, y, HALF_WIDTH, ROW_HEIGHT,
                 1, 30, 1, config.detectTimeoutTicks / 20.0,
                 v -> Component.translatable("svco.gui.detect_timeout", v.intValue()),
@@ -127,18 +133,14 @@ public class SvcoConfigScreen extends Screen {
                 v -> config.punchTimeoutMs = (long) (v * 1000),
                 Component.translatable("svco.gui.punch_timeout.tooltip")));
 
-        y += ROW_HEIGHT + ROW_GAP;
+        y += rowStep;
         addRenderableWidget(CycleButton.onOffBuilder(config.checkUpdates)
                 .withTooltip(v -> Tooltip.create(Component.translatable("svco.gui.check_updates.tooltip")))
                 .create(left, y, HALF_WIDTH, ROW_HEIGHT, Component.translatable("svco.gui.check_updates"),
                         (button, value) -> config.checkUpdates = value));
-        addRenderableWidget(CycleButton.onOffBuilder(config.autoUpdate)
-                .withTooltip(v -> Tooltip.create(Component.translatable("svco.gui.auto_update.tooltip")))
-                .create(right, y, HALF_WIDTH, ROW_HEIGHT, Component.translatable("svco.gui.auto_update"),
-                        (button, value) -> config.autoUpdate = value));
 
         // -- notifications -------------------------------------------------
-        sectionNotificationsY = y + ROW_HEIGHT + SECTION_GAP;
+        sectionNotificationsY = y + sectionStep;
         y = sectionNotificationsY + 10;
         addRenderableWidget(CycleButton.onOffBuilder(config.chatNotifications)
                 .withTooltip(v -> Tooltip.create(Component.translatable("svco.gui.chat_notifications.tooltip")))
@@ -149,8 +151,14 @@ public class SvcoConfigScreen extends Screen {
                 .create(right, y, HALF_WIDTH, ROW_HEIGHT, Component.translatable("svco.gui.toast_notifications"),
                         (button, value) -> config.toastNotifications = value));
 
+        y += rowStep;
+        addRenderableWidget(CycleButton.onOffBuilder(config.relayIcons)
+                .withTooltip(v -> Tooltip.create(Component.translatable("svco.gui.relay_icons.tooltip")))
+                .create(left, y, HALF_WIDTH, ROW_HEIGHT, Component.translatable("svco.gui.relay_icons"),
+                        (button, value) -> config.relayIcons = value));
+
         // -- relay url -----------------------------------------------------
-        sectionRelayY = y + ROW_HEIGHT + SECTION_GAP;
+        sectionRelayY = y + sectionStep;
         y = sectionRelayY + 10;
         relayUrlBox = new EditBox(font, left, y, CONTENT_WIDTH - PROXY_BUTTON_WIDTH - 4, ROW_HEIGHT,
                 Component.translatable("svco.gui.relay_url"));

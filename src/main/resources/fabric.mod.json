@@ -26,6 +26,10 @@
 		{
 			"config": "svco.client.mixins.json",
 			"environment": "client"
+		},
+		{
+			"config": "svco.icons.mixins.json",
+			"environment": "client"
 		}
 	],
 	"suggests": {

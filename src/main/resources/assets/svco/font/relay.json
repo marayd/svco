@@ -1,0 +1,11 @@
+{
+	"providers": [
+		{
+			"type": "bitmap",
+			"file": "svco:icons/relay.png",
+			"ascent": 7,
+			"height": 8,
+			"chars": ["\ue000"]
+		}
+	]
+}

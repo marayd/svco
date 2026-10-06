@@ -13,6 +13,9 @@ logoFile = "assets/svco/icon.png"
 [[mixins]]
 config = "svco.client.mixins.json"
 
+[[mixins]]
+config = "svco.icons.mixins.json"
+
 [[dependencies.svco]]
 modId = "neoforge"
 ${required}

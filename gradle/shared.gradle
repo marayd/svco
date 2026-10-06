@@ -48,7 +48,7 @@ tasks.withType(ProcessResources).configureEach {
 	] + (project.ext.has('metadataProps') ? project.ext.metadataProps : [:])
 	inputs.properties props
 
-	filesMatching(['fabric.mod.json', 'META-INF/mods.toml', 'META-INF/neoforge.mods.toml', 'svco.client.mixins.json']) {
+	filesMatching(['fabric.mod.json', 'META-INF/mods.toml', 'META-INF/neoforge.mods.toml', 'svco.client.mixins.json', 'svco.icons.mixins.json']) {
 		expand props
 	}
 }

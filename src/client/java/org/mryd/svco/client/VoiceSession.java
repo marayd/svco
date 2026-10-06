@@ -90,6 +90,11 @@ public final class VoiceSession implements AutoCloseable {
         return peers.directPeerCount();
     }
 
+    /** Whether the player is another relay user in this room (client thread only). */
+    public boolean hasPeer(UUID uuid) {
+        return stateSync.contains(uuid);
+    }
+
     public List<PeerManager.PeerSnapshot> snapshotPeers() {
         return peers.snapshotPeers();
     }

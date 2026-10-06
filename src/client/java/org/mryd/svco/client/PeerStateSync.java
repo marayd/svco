@@ -56,6 +56,11 @@ public final class PeerStateSync {
         });
     }
 
+    /** Whether the peer is in the room. Client thread only, like every other access. */
+    public boolean contains(UUID uuid) {
+        return added.containsKey(uuid);
+    }
+
     /**
      * Removes every state this session added. Removal is by (key, value), so
      * states from a real server that replaced the map meanwhile are untouched.

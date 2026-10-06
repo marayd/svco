@@ -40,9 +40,13 @@ public class SvcoConfig {
     public int maxReconnectAttempts = 5; // 0 = keep retrying forever
     public boolean chatNotifications = true;
     public boolean toastNotifications = true;
+    // Mark relay users (nametag icon, player list glyph). Only affects what this
+    // client draws: other players still see our mark if they have it on.
+    public boolean relayIcons = true;
 
-    public boolean checkUpdates = true; // ask the relay's update API at startup
-    public boolean autoUpdate = true;   // download new versions into mods/ automatically
+    // Ask the relay's update API at startup and announce new releases. Never
+    // downloads anything: updates come from Modrinth/CurseForge, as their rules require.
+    public boolean checkUpdates = true;
 
     // SOCKS5 proxy for everything that reaches the relay or peers (signaling,
     // relayed and direct voice, update checks), so neither learns our address.

@@ -52,7 +52,7 @@ if (srgRuntime) {
 
 		forge {
 			// Written to the manifest as MixinConfigs
-			mixinConfig 'svco.client.mixins.json'
+			mixinConfig 'svco.client.mixins.json', 'svco.icons.mixins.json'
 		}
 
 		mods {
@@ -106,7 +106,7 @@ tasks.named('jar') {
 	from sourceSets.client.output
 	if (!srgRuntime) {
 		// Forge picks mixin configs up from the manifest
-		manifest.attributes('MixinConfigs': 'svco.client.mixins.json')
+		manifest.attributes('MixinConfigs': 'svco.client.mixins.json,svco.icons.mixins.json')
 	}
 }
 

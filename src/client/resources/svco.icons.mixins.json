@@ -1,0 +1,13 @@
+{
+	"required": false,
+	"package": "org.mryd.svco.client.mixin.icons",
+	"compatibilityLevel": "${mixin_java_level}",
+	"client": [
+		"PlayerTabOverlayMixin",
+		"RenderEventsAccessor",
+		"RenderEventsMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	}
+}

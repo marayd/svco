@@ -1,7 +1,6 @@
 package org.mryd.svco.client.platform;
 
 import java.nio.file.Path;
-import java.util.Optional;
 
 /**
  * The handful of things the mod needs from its mod loader. Everything else is
@@ -19,9 +18,6 @@ public interface Platform {
     String modVersion();
 
     String minecraftVersion();
-
-    /** The single jar the mod was loaded from; empty in a dev environment. */
-    Optional<Path> modJar();
 
     static Platform get() {
         Platform platform = Holder.instance;

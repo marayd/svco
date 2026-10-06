@@ -13,17 +13,14 @@
 	"svco.msg.reconnecting": "Voice relay lost (%s), retrying in %ss — attempt %s of %s",
 	"svco.msg.gave_up": "Voice relay: giving up after %s failed attempts. Use the settings screen to retry.",
 
-	"svco.update.available": "Update %s is available on Modrinth",
-	"svco.update.required": "Update %s is REQUIRED — the relay protocol changed, voice will not work until you update",
+	"svco.update.available": "Update %s is available — get it from Modrinth or CurseForge",
+	"svco.update.required": "Update %s is REQUIRED — the relay protocol changed, voice will not work until you update from Modrinth or CurseForge",
 	"svco.update.required_missing": "This version is no longer accepted by the relay — a mod update is required",
-	"svco.update.installed": "Update %s downloaded — restart the game to apply",
-	"svco.update.installed_required": "Required update %s downloaded — restart the game to get voice back",
-	"svco.update.failed": "Automatic update failed (%s) — please update manually from Modrinth",
 
 
 	"svco.gui.title": "Simple Voice Online",
 	"svco.gui.section.general": "General",
-	"svco.gui.section.notifications": "Notifications",
+	"svco.gui.section.notifications": "Notifications & icons",
 	"svco.gui.section.relay": "Relay server",
 
 	"svco.gui.reconnect": "Reconnect",
@@ -43,13 +40,13 @@
 	"svco.gui.punch_timeout": "Hole punch: %ss",
 	"svco.gui.punch_timeout.tooltip": "How long to try a direct peer-to-peer connection before staying on the relay path",
 	"svco.gui.check_updates": "Update check",
-	"svco.gui.check_updates.tooltip": "Ask the relay server for new mod releases on Modrinth at game start",
-	"svco.gui.auto_update": "Auto update",
-	"svco.gui.auto_update.tooltip": "Download new releases into the mods folder automatically; applied after a restart",
+	"svco.gui.check_updates.tooltip": "Ask the relay server for new mod releases at game start and tell you about them. Nothing is downloaded: update through Modrinth or CurseForge",
 	"svco.gui.chat_notifications": "Chat messages",
 	"svco.gui.chat_notifications.tooltip": "Announce relay connects/disconnects in chat",
 	"svco.gui.toast_notifications": "Toasts",
 	"svco.gui.toast_notifications.tooltip": "Announce relay connects/disconnects as pop-up toasts",
+	"svco.gui.relay_icons": "Relay icons",
+	"svco.gui.relay_icons.tooltip": "Mark players connected through the relay with an icon next to their nametag and in the player list (Tab), so you can see who hears you. Only changes what you see: others still see your icon if they have it on.",
 
 	"svco.gui.relay_url": "Relay URL",
 	"svco.gui.relay_url.hint": "http://host:port",

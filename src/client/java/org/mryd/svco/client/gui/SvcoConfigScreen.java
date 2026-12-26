@@ -205,10 +205,24 @@ public class SvcoConfigScreen extends Screen {
     // ---- rendering -------------------------------------------------------
 
     //? if >=26.1 {
+    // The panel sits under its widgets, so it belongs to the background pass
+    //? if >=26.4 {
+    // 26.4 moved the cursor position from the parameters into the extractor.
     @Override
+    public void extractBackground(GuiGraphicsExtractor g) {
+        super.extractBackground(g);
+        drawPanel(g);
+    }
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        super.extractRenderState(g);
+        drawForeground(g, g.mouseX(), g.mouseY());
+    }
+    //?} else {
+    /*@Override
     public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         super.extractBackground(g, mouseX, mouseY, partialTick);
-        // The panel sits under its widgets, so it belongs to the background pass
         drawPanel(g);
     }
 
@@ -217,6 +231,7 @@ public class SvcoConfigScreen extends Screen {
         super.extractRenderState(g, mouseX, mouseY, partialTick);
         drawForeground(g, mouseX, mouseY);
     }
+    *///?}
 
     private void drawPanel(GuiGraphicsExtractor g) {
         g.fill(left - 5, PANEL_TOP - 5, left + CONTENT_WIDTH + 5, PANEL_TOP + PANEL_HEIGHT + 5, PANEL_BG);

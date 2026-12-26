@@ -48,7 +48,7 @@ loom {
 	}
 }
 
-// Client game test (./gradlew :26.3-fabric:runClientGameTest): boots a real client,
+// Client game test (./gradlew :26.4-fabric:runClientGameTest): boots a real client,
 // creates a singleplayer world and opens the mod's screens, so crashes that a
 // plain compile cannot see (mixins, world join, GUI) fail the task.
 // Only wired for 26.x+, where the unobfuscated Loom exposes fabricApi.configureTests.

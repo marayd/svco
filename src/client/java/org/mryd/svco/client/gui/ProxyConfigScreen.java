@@ -230,8 +230,13 @@ public class ProxyConfigScreen extends Screen {
 
     //? if >=26.1 {
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    //? if >=26.4 {
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        super.extractRenderState(g);
+    //?} else {
+    /*public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(g, mouseX, mouseY, partialTick);
+    *///?}
         g.centeredText(font, title, width / 2, 8, 0xFFFFFFFF);
         int y = introY;
         for (FormattedCharSequence line : font.split(Component.translatable("svco.gui.proxy.intro"), CONTENT_WIDTH)) {
